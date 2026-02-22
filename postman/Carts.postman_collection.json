@@ -1,0 +1,170 @@
+{
+  "info": {
+    "_postman_id": "de71a86b-2bf2-47da-87b2-c6ec7e593ab6",
+    "name": "Carts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50695803",
+    "_collection_link": "https://go.postman.co/collection/50695803-de71a86b-2bf2-47da-87b2-c6ec7e593ab6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "get carts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/carrinhos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carrinhos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create cart",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const cartId = pm.response.json()._id\r",
+              "pm.environment.set(\"cartId\", cartId)"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"produtos\": [\r\n        {\r\n            \"idProduto\": \"2AYeXxHJjY9qLq0h\",\r\n            \"quantidade\": 2\r\n        },\r\n        {\r\n            \"idProduto\": \"BeeJh5lz3k6kSIzA\",\r\n            \"quantidade\": 5\r\n        }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/carrinhos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carrinhos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get cart by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/carrinhos/:cartId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carrinhos",
+            ":cartId"
+          ],
+          "variable": [
+            {
+              "key": "cartId",
+              "value": "{{cartId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete cart - checkout",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{baseUrl}}/carrinhos/concluir-compra",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carrinhos",
+            "concluir-compra"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete cart - cancel order",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{baseUrl}}/carrinhos/cancelar-compra",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carrinhos",
+            "cancelar-compra"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

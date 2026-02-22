@@ -1,0 +1,196 @@
+{
+  "info": {
+    "_postman_id": "29a68deb-1298-496b-b858-5b2dae4f5bad",
+    "name": "Products",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50695803",
+    "_collection_link": "https://go.postman.co/collection/50695803-29a68deb-1298-496b-b858-5b2dae4f5bad?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "get products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/produtos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produtos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search product by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/produtos/:productId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produtos",
+            ":productId"
+          ],
+          "variable": [
+            {
+              "key": "productId",
+              "value": "{{productId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "edit product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Monitor Samsung 1\",\r\n  \"preco\": 800,\r\n  \"descricao\": \"Monitor\",\r\n  \"quantidade\": 381\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/produtos/:productId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produtos",
+            ":productId"
+          ],
+          "variable": [
+            {
+              "key": "productId",
+              "value": "{{prodId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const prodId = pm.response.json()._id\r",
+              "pm.environment.set(\"productId\", prodId)"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Monitor Samsung\",\r\n  \"preco\": 600,\r\n  \"descricao\": \"Monitor\",\r\n  \"quantidade\": 381\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/produtos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produtos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete product by id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/produtos/:productId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produtos",
+            ":productId"
+          ],
+          "variable": [
+            {
+              "key": "productId",
+              "value": "{{prodId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
